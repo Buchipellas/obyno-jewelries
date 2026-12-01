@@ -1,0 +1,294 @@
+@import "tailwindcss";
+
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #080808;
+  color: white;
+  font-family: 'Inter', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: #D4AF37;
+  color: #080808;
+}
+
+.gold-text {
+  background: linear-gradient(
+    90deg,
+    #f4d675,
+    #d4af37,
+    #a88728
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-border {
+  border: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.product-card {
+  transition: all 0.4s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+}
+
+.product-card img {
+  transition: transform 0.6s ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.08);
+}
+
+::placeholder {
+  color: #777;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+
+/* HERO ENTRANCE ANIMATION */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 1s ease-out both;
+}
+
+/* ANIMATION DELAYS */
+
+.animation-delay-200 {
+  animation-delay: 0.2s;
+}
+
+.animation-delay-400 {
+  animation-delay: 0.4s;
+}
+
+.animation-delay-600 {
+  animation-delay: 0.6s;
+}
+
+/* FLOATING JEWELLERY EFFECT */
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-25px) rotate(15deg);
+  }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float 8s ease-in-out infinite;
+}
+
+/* GOLD SHIMMER TEXT */
+
+@keyframes goldShimmer {
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.gold-shimmer {
+  background: linear-gradient(
+    90deg,
+    #b8860b,
+    #fff0a6,
+    #d4af37,
+    #fff0a6,
+    #b8860b
+  );
+
+  background-size: 200% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  animation: goldShimmer 5s linear infinite;
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-float,
+  .animate-float-slow,
+  .gold-shimmer {
+    animation: none;
+  }
+}
+
+
+/* ============================= */
+/* OBYNO ABOUT PAGE ANIMATIONS */
+/* ============================= */
+
+@keyframes aboutReveal {
+  from {
+    opacity: 0;
+    transform: translateY(45px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.about-reveal {
+  animation: aboutReveal 1s ease-out both;
+}
+
+.about-delay-1 {
+  animation-delay: 0.2s;
+}
+
+.about-delay-2 {
+  animation-delay: 0.4s;
+}
+
+.about-delay-3 {
+  animation-delay: 0.6s;
+}
+
+/* GOLD SHIMMER */
+
+@keyframes goldShimmer {
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.gold-shimmer {
+  background: linear-gradient(
+    90deg,
+    #b8860b,
+    #fff2b0,
+    #d4af37,
+    #fff2b0,
+    #b8860b
+  );
+
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+
+  animation: goldShimmer 5s linear infinite;
+}
+
+/* IMAGE HOVER */
+
+.about-image-group {
+  transition: transform 0.6s ease;
+}
+
+.about-main-image {
+  transition: transform 0.8s ease;
+}
+
+.about-image-group:hover .about-main-image {
+  transform: scale(1.025);
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-reveal,
+  .gold-shimmer {
+    animation: none;
+  }
+
+  .about-main-image {
+    transition: none;
+  }
+}
+
+
+/* CONTACT PAGE ANIMATIONS */
+
+@keyframes contactReveal {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.contact-reveal {
+  animation: contactReveal 1s ease forwards;
+}
+
+.contact-reveal.delay-1 {
+  animation-delay: 0.2s;
+}
+
+.contact-reveal.delay-2 {
+  animation-delay: 0.4s;
+}
+
+.contact-reveal.delay-3 {
+  animation-delay: 0.6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-reveal {
+    animation: none;
+  }
+}
