@@ -1,560 +1,700 @@
 
 import React from "react";
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
-  Sparkles,
-  Play,
+  ArrowUpRight,
+  ShoppingBag,
   Gem,
-  MoveDown,
-  Crown,
+  Sparkles,
   Heart,
   ShieldCheck,
-  ShoppingBag,
-  Star,
-  Watch,
-  Gift,
-  CircleDot,
-  CheckCircle2,
+  Truck,
+  Play,
 } from "lucide-react";
 
+const gold = "#D6B36A";
+
+// PRODUCT CATEGORIES
+const categories = [
+  {
+    name: "Necklaces",
+    subtitle: "Elegant pieces for every neckline.",
+    image:
+      "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=90",
+  },
+  {
+    name: "Rings",
+    subtitle: "Beautiful details that make a statement.",
+    image:
+      "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=90",
+  },
+  {
+    name: "Bracelets",
+    subtitle: "A beautiful touch to your everyday style.",
+    image:
+      "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=90",
+  },
+  {
+    name: "Earrings",
+    subtitle: "Stand out with effortless elegance.",
+    image:
+      "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=90",
+  },
+  {
+    name: "Wristwatches",
+    subtitle: "Timeless style for every occasion.",
+    image:
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=90",
+  },
+  {
+    name: "Anklets",
+    subtitle: "The perfect finishing touch.",
+    image:
+      "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=90",
+  },
+  {
+    name: "Jewellery Sets",
+    subtitle: "Complete your look with matching pieces.",
+    image:
+      "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=90",
+  },
+];
+
+// CUSTOMER BENEFITS
+const features = [
+  {
+    icon: <Gem size={27} />,
+    title: "Beautiful Designs",
+    text: "Discover carefully selected jewellery that complements your personal style.",
+  },
+  {
+    icon: <ShieldCheck size={27} />,
+    title: "Secure Shopping",
+    text: "Enjoy a straightforward shopping experience with convenient ordering.",
+  },
+  {
+    icon: <Truck size={27} />,
+    title: "Reliable Delivery",
+    text: "Get your favourite pieces delivered conveniently to your location.",
+  },
+  {
+    icon: <Heart size={27} />,
+    title: "Meaningful Gifts",
+    text: "Find thoughtful jewellery gifts for birthdays and special occasions.",
+  },
+];
+
+// ANIMATION SETTINGS
+const reveal = {
+  hidden: {
+    opacity: 0,
+    y: 35,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: "easeOut",
+    },
+  },
+};
+
+const stagger = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.12,
+    },
+  },
+};
+
 const Hero = () => {
-  const categories = [
-    {
-      name: "Necklaces",
-      icon: <Gem size={20} />,
-      link: "/collections",
-    },
-    {
-      name: "Rings",
-      icon: <CircleDot size={20} />,
-      link: "/collections",
-    },
-    {
-      name: "Bracelets",
-      icon: <Heart size={20} />,
-      link: "/collections",
-    },
-    {
-      name: "Wristwatches",
-      icon: <Watch size={20} />,
-      link: "/collections",
-    },
-  ];
-
-  const benefits = [
-    {
-      icon: <Gem size={25} />,
-      title: "Beautiful Collections",
-      description:
-        "Explore necklaces, rings, bracelets, earrings and more.",
-    },
-    {
-      icon: <Crown size={25} />,
-      title: "Style & Elegance",
-      description:
-        "Discover jewellery styles for everyday wear and special occasions.",
-    },
-    {
-      icon: <Gift size={25} />,
-      title: "Meaningful Gifts",
-      description:
-        "Find beautiful pieces to celebrate life's special moments.",
-    },
-    {
-      icon: <ShoppingBag size={25} />,
-      title: "Easy Shopping",
-      description:
-        "Browse our collections and find pieces that match your style.",
-    },
-  ];
-
   return (
-    <main className="overflow-hidden bg-[#050505] text-white">
+    <main className="overflow-hidden bg-[#08090B] text-white">
 
-      {/* =====================================
-          MAIN HERO SECTION
-      ====================================== */}
+      {/* ANNOUNCEMENT BAR */}
+      <div className="border-b border-white/10 bg-[#111214] px-4 py-3 text-center">
+        <p className="text-[10px] font-medium tracking-[1.5px] text-[#D6B36A] sm:text-xs">
+          Welcome to OBYNO JEWELRIES — Elegance in Every Detail
+        </p>
+      </div>
 
-      <section
-        id="home"
-        className="relative flex min-h-screen items-center overflow-hidden bg-[#050505]"
-      >
+      {/* MAIN VIDEO HERO */}
+      <section className="relative flex min-h-[650px] items-center justify-center overflow-hidden bg-[#08090B] px-5 py-24 sm:min-h-[720px] sm:px-8 lg:min-h-[790px]">
 
-        {/* BACKGROUND VIDEO */}
-        <div className="absolute inset-0">
+        {/* VIDEO BACKGROUND */}
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/Images/obyno-video-poster.jpg"
+          className="absolute inset-0 h-full w-full object-cover"
+        >
+          <source src="/Videos/jewelry-hero.mp4" type="video/mp4" />
+          Your browser does not support the video element.
+        </video>
 
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster="/Images/jewelry-poster.jpg"
-            className="absolute inset-0 h-full w-full object-cover object-center"
-          >
-            <source
-              src="/Videos/jewelry-hero.mp4"
-              type="video/mp4"
-            />
-          </video>
-
-          {/* DARK OVERLAY */}
-          <div className="absolute inset-0 bg-black/30" />
-
-          {/* LEFT GRADIENT */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-black/10" />
-
-          {/* BOTTOM GRADIENT */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-black/20" />
-
-        </div>
+        {/* DARK VIDEO OVERLAY */}
+        <div className="absolute inset-0 bg-black/20" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/15 to-[#08090B]" />
 
         {/* GOLD LIGHT EFFECTS */}
-        <div className="absolute -left-40 top-1/4 h-96 w-96 animate-pulse rounded-full bg-[#D4AF37]/10 blur-[120px]" />
-
-        <div className="absolute bottom-10 right-0 h-80 w-80 animate-pulse rounded-full bg-[#D4AF37]/10 blur-[120px]" />
-
-        {/* FLOATING SPARKLES */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-
-          <Sparkles
-            size={25}
-            className="absolute left-[12%] top-[20%] animate-float text-[#D4AF37] opacity-70"
-          />
-
-          <Sparkles
-            size={18}
-            className="absolute right-[18%] top-[35%] animate-float-slow text-[#E8D18A] opacity-60"
-          />
-
-          <Sparkles
-            size={30}
-            className="absolute bottom-[25%] right-[12%] animate-float text-[#D4AF37] opacity-50"
-          />
-
-          <Gem
-            size={22}
-            className="absolute left-[8%] top-[70%] animate-float-slow text-[#D4AF37] opacity-50"
-          />
-
-        </div>
+        <div className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-[#D6B36A]/10 blur-[120px]" />
+        <div className="pointer-events-none absolute -right-40 bottom-20 h-80 w-80 rounded-full bg-[#D6B36A]/10 blur-[120px]" />
 
         {/* HERO CONTENT */}
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-28 pt-36 md:px-12 md:pb-32">
+        <motion.div
+          variants={stagger}
+          initial="hidden"
+          animate="visible"
+          className="relative z-10 mx-auto w-full max-w-4xl text-center"
+        >
+          <motion.div
+            variants={reveal}
+            className="mx-auto inline-flex items-center gap-3 border border-[#D6B36A]/50 bg-black/30 px-5 py-3 backdrop-blur-sm"
+          >
+            <Sparkles size={16} style={{ color: gold }} />
 
-          <div className="max-w-3xl">
+            <span className="text-[10px] font-semibold uppercase tracking-[3px] text-[#F0D79F]">
+              The Beauty of Timeless Style
+            </span>
+          </motion.div>
 
-            {/* TOP LABEL */}
-            <div className="mb-8 flex items-center gap-4 animate-fade-up">
+          <motion.h1
+            variants={reveal}
+            className="mt-8 font-serif text-5xl font-medium leading-[1.12] sm:text-6xl md:text-7xl lg:text-8xl"
+          >
+            Beauty in Every Detail.
 
-              <span className="h-px w-12 bg-[#D4AF37]" />
+            <span className="mt-3 block italic text-[#D6B36A]">
+              Elegance in Every Moment.
+            </span>
+          </motion.h1>
 
-              <Sparkles
-                size={17}
-                className="text-[#D4AF37]"
+          <motion.p
+            variants={reveal}
+            className="mx-auto mt-7 max-w-2xl text-sm leading-8 text-gray-200 sm:text-base md:text-lg"
+          >
+            Discover beautiful jewellery and accessories designed
+            to complement your style. Find pieces you will love
+            wearing and sharing on every occasion.
+          </motion.p>
+
+          {/* HERO BUTTONS */}
+          <motion.div
+            variants={reveal}
+            className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
+          >
+            <Link
+              to="/collections"
+              className="group inline-flex w-full items-center justify-center gap-3 bg-[#D6B36A] px-8 py-4 text-xs font-bold uppercase tracking-[1.5px] text-black transition duration-300 hover:bg-white sm:w-auto"
+            >
+              Shop Our Collection
+
+              <ArrowRight
+                size={18}
+                className="transition-transform group-hover:translate-x-2"
               />
+            </Link>
 
-              <span className="text-[10px] font-semibold uppercase tracking-[5px] text-[#D4AF37] md:text-xs">
-                The Art Of Fine Jewellery
-              </span>
+            <Link
+              to="/about"
+              className="inline-flex w-full items-center justify-center gap-3 border border-white/60 bg-black/20 px-8 py-4 text-xs font-semibold uppercase tracking-[1.5px] text-white backdrop-blur-sm transition hover:border-[#D6B36A] hover:text-[#D6B36A] sm:w-auto"
+            >
+              Discover Our Story
 
+              <ArrowUpRight size={18} />
+            </Link>
+          </motion.div>
+
+          {/* HERO BRAND SIGNATURE */}
+          <motion.div
+            variants={reveal}
+            className="mt-16 flex flex-wrap items-center justify-center gap-7 sm:gap-12"
+          >
+            <div>
+              <p className="font-serif text-2xl text-[#D6B36A] sm:text-3xl">
+                OBYNO
+              </p>
+              <p className="mt-2 text-[9px] uppercase tracking-[2px] text-gray-300">
+                Signature Style
+              </p>
             </div>
 
-            {/* MAIN HEADING */}
-            <h1 className="animate-fade-up font-serif text-5xl font-medium leading-[1.1] animation-delay-200 sm:text-6xl md:text-7xl lg:text-[90px]">
+            <div className="h-10 w-px bg-white/30" />
 
-              Where Beauty
-
-              <br />
-
-              <span className="gold-shimmer italic text-[#D4AF37]">
-                Meets Elegance.
-              </span>
-
-            </h1>
-
-            {/* DESCRIPTION */}
-            <p className="mt-8 max-w-xl animate-fade-up text-sm leading-8 text-gray-300 animation-delay-400 md:text-lg">
-              Welcome to OBYNO JEWELRIES, your destination for
-              beautiful jewellery and timeless accessories.
-              Discover stunning necklaces, elegant rings,
-              stylish bracelets, earrings, wristwatches and
-              jewellery sets designed to complement your
-              personality and celebrate every occasion.
-            </p>
-
-            {/* BRAND PROMISE */}
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-gray-300">
-
-              <span className="flex items-center gap-2">
-                <CheckCircle2 size={15} className="text-[#D4AF37]" />
-                For Men & Women
-              </span>
-
-              <span className="flex items-center gap-2">
-                <CheckCircle2 size={15} className="text-[#D4AF37]" />
-                Everyday & Special Occasions
-              </span>
-
-              <span className="flex items-center gap-2">
-                <CheckCircle2 size={15} className="text-[#D4AF37]" />
-                Beautiful Gift Ideas
-              </span>
-
+            <div>
+              <p className="font-serif text-2xl sm:text-3xl">
+                Timeless
+              </p>
+              <p className="mt-2 text-[9px] uppercase tracking-[2px] text-gray-300">
+                Beautifully Designed
+              </p>
             </div>
 
-            {/* BUTTONS */}
-            <div className="mt-10 flex flex-wrap items-center gap-5 animate-fade-up animation-delay-600">
+            <div className="h-10 w-px bg-white/30" />
 
-              <a
-                href="#collections"
-                className="group flex items-center gap-4 bg-[#D4AF37] px-7 py-4 text-xs font-bold tracking-[2px] text-black shadow-[0_0_30px_rgba(212,175,55,0.15)] transition-all duration-500 hover:bg-white md:px-9 md:text-sm"
-              >
-                EXPLORE COLLECTION
-
-                <ArrowRight
-                  size={18}
-                  className="transition-transform duration-300 group-hover:translate-x-2"
-                />
-              </a>
-
-              <a
-                href="#about"
-                className="group flex items-center gap-3 border border-white/40 px-7 py-4 text-xs font-semibold tracking-[2px] transition-all duration-500 hover:border-[#D4AF37] hover:text-[#D4AF37] md:px-9 md:text-sm"
-              >
-                <Play size={15} />
-
-                DISCOVER OUR STORY
-              </a>
-
+            <div>
+              <p className="font-serif text-2xl sm:text-3xl">
+                Elegant
+              </p>
+              <p className="mt-2 text-[9px] uppercase tracking-[2px] text-gray-300">
+                Made for You
+              </p>
             </div>
-
-            {/* BRAND HIGHLIGHTS */}
-            <div className="mt-16 grid grid-cols-3 gap-5 border-t border-white/20 pt-8 animate-fade-up animation-delay-600 md:gap-12">
-
-              <div>
-                <h3 className="font-serif text-xl text-[#D4AF37] md:text-3xl">
-                  Luxury
-                </h3>
-
-                <p className="mt-2 text-[10px] tracking-wider text-gray-400 md:text-xs">
-                  Timeless Beauty
-                </p>
-              </div>
-
-              <div>
-                <h3 className="font-serif text-xl text-[#D4AF37] md:text-3xl">
-                  Elegance
-                </h3>
-
-                <p className="mt-2 text-[10px] tracking-wider text-gray-400 md:text-xs">
-                  Refined Styles
-                </p>
-              </div>
-
-              <div>
-                <h3 className="font-serif text-xl text-[#D4AF37] md:text-3xl">
-                  Quality
-                </h3>
-
-                <p className="mt-2 text-[10px] tracking-wider text-gray-400 md:text-xs">
-                  Beautiful Details
-                </p>
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* SCROLL INDICATOR */}
-        <a
-          href="#shop-categories"
-          aria-label="Scroll to jewellery categories"
-          className="absolute bottom-8 right-8 hidden flex-col items-center gap-3 text-[#D4AF37] md:right-16 md:flex"
+        <motion.div
+          animate={{ y: [0, 8, 0] }}
+          transition={{
+            duration: 2,
+            repeat: Infinity,
+          }}
+          className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-gray-300 md:flex"
         >
-
-          <span className="text-[9px] uppercase tracking-[3px] [writing-mode:vertical-rl]">
-            Scroll To Explore
+          <span className="text-[9px] uppercase tracking-[3px]">
+            Scroll to explore
           </span>
-
-          <MoveDown size={20} className="animate-bounce" />
-
-        </a>
-
-        {/* VERTICAL BRAND TEXT */}
-        <div className="absolute right-8 top-1/2 hidden -translate-y-1/2 xl:block">
-
-          <p className="text-[10px] tracking-[8px] text-white/30 [writing-mode:vertical-rl]">
-            OBYNO JEWELRIES — MADE TO SHINE
-          </p>
-
-        </div>
-
+          <div className="h-9 w-px bg-[#D6B36A]" />
+        </motion.div>
       </section>
 
-
-      {/* =====================================
-          SHOP BY CATEGORY
-      ====================================== */}
-
-      <section
-        id="shop-categories"
-        className="bg-[#080808] px-5 py-20 md:px-10 md:py-28"
-      >
-
-        <div className="mx-auto max-w-7xl">
-
-          {/* SECTION HEADING */}
-          <div className="mx-auto mb-14 max-w-2xl text-center">
-
-            <div className="mb-5 flex items-center justify-center gap-3">
-
-              <span className="h-px w-10 bg-[#D4AF37]" />
-
-              <Gem size={17} className="text-[#D4AF37]" />
-
-              <span className="text-xs uppercase tracking-[5px] text-[#D4AF37]">
-                EXPLORE OUR WORLD
-              </span>
-
-              <span className="h-px w-10 bg-[#D4AF37]" />
-
-            </div>
-
-            <h2 className="font-serif text-4xl md:text-6xl">
-              Find Your Perfect Style
-            </h2>
-
-            <p className="mt-6 text-sm leading-8 text-gray-400 md:text-base">
-              From beautiful everyday accessories to elegant statement
-              pieces, explore jewellery styles that bring your look together.
-            </p>
-
-          </div>
-
-          {/* CATEGORY LINKS */}
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-
-            {categories.map((category) => (
-              <a
-                key={category.name}
-                href={category.link}
-                className="group flex flex-col items-center justify-center border border-white/10 bg-[#111111] px-4 py-9 text-center transition-all duration-500 hover:-translate-y-2 hover:border-[#D4AF37]/60 hover:bg-[#151515]"
-              >
-
-                <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#D4AF37]/30 text-[#D4AF37] transition-all duration-500 group-hover:bg-[#D4AF37] group-hover:text-black">
-                  {category.icon}
-                </div>
-
-                <h3 className="mt-5 font-serif text-lg text-white md:text-xl">
-                  {category.name}
-                </h3>
-
-                <span className="mt-4 flex items-center gap-2 text-[10px] font-semibold tracking-[2px] text-[#D4AF37]">
-                  EXPLORE
-                  <ArrowRight
-                    size={14}
-                    className="transition-transform group-hover:translate-x-2"
-                  />
-                </span>
-
-              </a>
-            ))}
-
-          </div>
-
-          <div className="mt-10 text-center">
-
-            <a
-              href="#collections"
-              className="inline-flex items-center gap-3 border-b border-[#D4AF37] pb-2 text-xs font-semibold tracking-[3px] text-[#D4AF37] transition hover:text-white"
-            >
-              VIEW ALL COLLECTIONS
-              <ArrowRight size={16} />
-            </a>
-
-          </div>
-
-        </div>
-
-      </section>
-
-
-      {/* =====================================
-          WHY CHOOSE OBYNO JEWELRIES
-      ====================================== */}
-
-      <section
-        id="about"
-        className="bg-[#101010] px-5 py-20 md:px-10 md:py-28"
-      >
-
-        <div className="mx-auto max-w-7xl">
-
-          {/* SECTION INTRODUCTION */}
-          <div className="mx-auto mb-16 max-w-3xl text-center">
-
-            <div className="mb-5 flex items-center justify-center gap-3">
-
-              <span className="h-px w-10 bg-[#D4AF37]" />
-
-              <Sparkles size={18} className="text-[#D4AF37]" />
-
-              <span className="text-xs uppercase tracking-[5px] text-[#D4AF37]">
-                THE OBYNO EXPERIENCE
-              </span>
-
-              <span className="h-px w-10 bg-[#D4AF37]" />
-
-            </div>
-
-            <h2 className="font-serif text-4xl leading-tight md:text-6xl">
-              More Than Jewellery,
-              <br />
-              <span className="italic text-[#D4AF37]">
-                It's Your Expression.
-              </span>
-            </h2>
-
-            <p className="mt-7 text-sm leading-8 text-gray-400 md:text-base">
-              At OBYNO JEWELRIES, we believe accessories are more than
-              finishing touches. They are a reflection of personality,
-              confidence and individual style. Our collections bring
-              together beautiful pieces for different tastes and occasions.
-            </p>
-
-          </div>
-
-          {/* BENEFIT CARDS */}
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-
-            {benefits.map((benefit, index) => (
-              <div
-                key={index}
-                className="group border border-white/10 bg-[#080808] px-7 py-10 text-center transition-all duration-500 hover:-translate-y-2 hover:border-[#D4AF37]/50"
-              >
-
-                <div className="mx-auto flex h-16 w-16 items-center justify-center border border-[#D4AF37]/30 text-[#D4AF37] transition-all duration-500 group-hover:bg-[#D4AF37] group-hover:text-black">
-                  {benefit.icon}
-                </div>
-
-                <h3 className="mt-7 font-serif text-xl text-white">
-                  {benefit.title}
-                </h3>
-
-                <p className="mt-4 text-sm leading-7 text-gray-500">
-                  {benefit.description}
-                </p>
-
-              </div>
-            ))}
-
-          </div>
-
-        </div>
-
-      </section>
-
-
-      {/* =====================================
-          BRAND MARQUEE
-      ====================================== */}
-
-      <section className="overflow-hidden border-y border-[#D4AF37]/20 bg-[#080808] py-7">
-
-        <div className="flex min-w-max animate-marquee items-center gap-12">
-
-          {Array.from({ length: 2 }).map((_, index) => (
-            <div
-              key={index}
-              className="flex items-center gap-12"
-            >
-
-              <span className="font-serif text-2xl tracking-[4px] text-[#D4AF37] md:text-3xl">
+      {/* BRAND MARQUEE */}
+      <section className="overflow-hidden border-y border-[#D6B36A]/20 bg-[#111214] py-5">
+        <motion.div
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{
+            duration: 30,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+          className="flex w-max items-center gap-12 whitespace-nowrap"
+        >
+          {[...Array(4)].map((_, index) => (
+            <React.Fragment key={index}>
+              <span className="font-serif text-xl italic text-[#D6B36A] sm:text-2xl">
                 OBYNO JEWELRIES
               </span>
 
-              <Sparkles className="text-[#D4AF37]" />
+              <Gem size={18} className="text-[#D6B36A]" />
 
-              <span className="text-xs tracking-[5px] text-white/70">
-                BEAUTY
+              <span className="text-[10px] uppercase tracking-[4px] text-gray-300 sm:text-xs">
+                Elegance in Every Detail
               </span>
 
-              <Gem className="text-[#D4AF37]" />
-
-              <span className="text-xs tracking-[5px] text-white/70">
-                ELEGANCE
-              </span>
-
-              <Star className="text-[#D4AF37]" />
-
-              <span className="text-xs tracking-[5px] text-white/70">
-                STYLE
-              </span>
-
-              <Crown className="text-[#D4AF37]" />
-
-              <span className="text-xs tracking-[5px] text-white/70">
-                TIMELESS DESIGN
-              </span>
-
-            </div>
+              <Sparkles size={18} className="text-[#D6B36A]" />
+            </React.Fragment>
           ))}
-
-        </div>
-
+        </motion.div>
       </section>
 
+      {/* PRODUCT CATEGORIES */}
+      <section className="bg-[#0D0E10] px-5 py-20 sm:px-8 sm:py-24 lg:px-12">
+        <div className="mx-auto max-w-7xl">
 
-      {/* =====================================
-          FINAL CALL TO ACTION
-      ====================================== */}
-
-      <section className="relative overflow-hidden bg-[#080808] px-6 py-24 text-center md:py-32">
-
-        <div className="absolute left-1/2 top-0 h-80 w-80 -translate-x-1/2 rounded-full bg-[#D4AF37]/10 blur-[100px]" />
-
-        <div className="relative z-10 mx-auto max-w-3xl">
-
-          <Gem
-            size={35}
-            className="mx-auto mb-7 text-[#D4AF37]"
-          />
-
-          <p className="mb-6 text-xs uppercase tracking-[5px] text-[#D4AF37]">
-            DISCOVER YOUR ELEGANCE
-          </p>
-
-          <h2 className="font-serif text-4xl md:text-6xl">
-            Let Your Style
-            <br />
-            <span className="italic text-[#D4AF37]">
-              Speak Beautifully.
-            </span>
-          </h2>
-
-          <p className="mx-auto mt-7 max-w-xl text-sm leading-8 text-gray-400 md:text-base">
-            Discover jewellery that complements your style and
-            makes every moment feel special. Explore the OBYNO
-            JEWELRIES collection today.
-          </p>
-
-          <a
-            href="#collections"
-            className="group mt-9 inline-flex items-center gap-4 bg-[#D4AF37] px-9 py-5 text-xs font-bold tracking-[2px] text-black transition-all duration-500 hover:bg-white"
+          {/* CENTERED SECTION INTRODUCTION */}
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            className="mx-auto mb-14 flex max-w-3xl flex-col items-center text-center sm:mb-16"
           >
-            START SHOPPING
+            <motion.span
+              variants={reveal}
+              className="text-[10px] font-semibold uppercase tracking-[4px] text-[#D6B36A] sm:text-xs"
+            >
+              Explore Our World
+            </motion.span>
 
-            <ArrowRight
-              size={18}
-              className="transition-transform group-hover:translate-x-2"
+            <motion.h2
+              variants={reveal}
+              className="mt-5 font-serif text-4xl leading-tight sm:text-5xl md:text-6xl"
+            >
+              Find Your Perfect
+
+              <span className="block italic text-[#D6B36A]">
+                Signature Piece
+              </span>
+            </motion.h2>
+
+            <motion.p
+              variants={reveal}
+              className="mt-6 max-w-xl text-sm leading-8 text-gray-400 sm:text-base"
+            >
+              From everyday favourites to special occasion accessories,
+              explore our collections and discover pieces that express
+              your unique personality.
+            </motion.p>
+
+            <motion.div
+              variants={reveal}
+              className="mt-7 h-px w-20 bg-[#D6B36A]"
             />
-          </a>
+          </motion.div>
 
+          {/* CATEGORY CARDS */}
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {categories.map((item, index) => (
+              <motion.div
+                key={item.name}
+                initial={{ opacity: 0, y: 35 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.65,
+                  delay: (index % 4) * 0.08,
+                }}
+                whileHover={{ y: -7 }}
+                className={`group overflow-hidden bg-[#171819] ${
+                  index === 0 || index === 5
+                    ? "lg:col-span-2"
+                    : "lg:col-span-1"
+                }`}
+              >
+                <Link
+                  to="/collections"
+                  aria-label={`Explore ${item.name}`}
+                  className="block"
+                >
+                  <div className="relative overflow-hidden">
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      loading="lazy"
+                      className={`w-full object-cover transition duration-700 group-hover:scale-105 ${
+                        index === 0 || index === 5
+                          ? "h-[350px] sm:h-[400px]"
+                          : "h-[350px] sm:h-[400px]"
+                      }`}
+                    />
+
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/10 to-transparent" />
+
+                    <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-7">
+                      <p className="mb-2 text-[9px] font-medium uppercase tracking-[3px] text-[#D6B36A]">
+                        Collection 0{index + 1}
+                      </p>
+
+                      <div className="flex items-end justify-between gap-3">
+                        <div>
+                          <h3 className="font-serif text-2xl sm:text-3xl">
+                            {item.name}
+                          </h3>
+
+                          <p className="mt-2 max-w-xs text-xs leading-6 text-gray-300">
+                            {item.subtitle}
+                          </p>
+                        </div>
+
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D6B36A] text-[#D6B36A] transition group-hover:bg-[#D6B36A] group-hover:text-black">
+                          <ArrowUpRight size={19} />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* VIEW ALL COLLECTIONS */}
+          <div className="mt-12 text-center sm:mt-14">
+            <Link
+              to="/collections"
+              className="inline-flex items-center justify-center gap-3 border border-[#D6B36A] px-8 py-4 text-xs font-semibold uppercase tracking-[1.5px] text-[#D6B36A] transition hover:bg-[#D6B36A] hover:text-black"
+            >
+              View All Collections
+              <ArrowRight size={17} />
+            </Link>
+          </div>
         </div>
+      </section>
 
+      {/* BRAND STORY */}
+      <section className="bg-[#151515] px-5 py-20 sm:px-8 sm:py-24 lg:px-12">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
+
+          {/* STORY IMAGE */}
+          <motion.div
+            initial={{ opacity: 0, x: -40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="relative mx-auto w-full max-w-xl"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1000&q=90"
+              alt="Elegant jewellery from OBYNO"
+              loading="lazy"
+              className="h-[400px] w-full object-cover sm:h-[540px]"
+            />
+
+            <div className="absolute -bottom-5 right-3 border border-[#D6B36A]/40 bg-[#08090B] p-5 sm:right-6 sm:p-7">
+              <Gem size={28} className="text-[#D6B36A]" />
+
+              <p className="mt-3 font-serif text-xl">
+                OBYNO
+              </p>
+
+              <p className="mt-1 text-[9px] uppercase tracking-[2px] text-gray-400">
+                Beyond Ordinary
+              </p>
+            </div>
+          </motion.div>
+
+          {/* STORY CONTENT */}
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="mx-auto max-w-xl text-center lg:mx-0 lg:text-left"
+          >
+            <motion.span
+              variants={reveal}
+              className="text-[10px] font-semibold uppercase tracking-[4px] text-[#D6B36A] sm:text-xs"
+            >
+              Get to Know Us
+            </motion.span>
+
+            <motion.h2
+              variants={reveal}
+              className="mt-5 font-serif text-4xl leading-tight sm:text-5xl md:text-6xl"
+            >
+              More Than Just
+
+              <span className="block italic text-[#D6B36A]">
+                Jewellery.
+              </span>
+            </motion.h2>
+
+            <motion.p
+              variants={reveal}
+              className="mt-7 text-sm leading-8 text-gray-300 sm:text-base"
+            >
+              At OBYNO JEWELRIES, we believe the right accessory
+              can make an outfit feel complete and help you express
+              your individuality.
+            </motion.p>
+
+            <motion.p
+              variants={reveal}
+              className="mt-5 text-sm leading-8 text-gray-400 sm:text-base"
+            >
+              Our collections bring together beautiful jewellery
+              and accessories for everyday styling, memorable
+              celebrations, and thoughtful gifting.
+            </motion.p>
+
+            <motion.div variants={reveal}>
+              <Link
+                to="/about"
+                className="mt-9 inline-flex items-center justify-center gap-3 bg-[#D6B36A] px-8 py-4 text-xs font-bold uppercase tracking-[1.5px] text-black transition hover:bg-white"
+              >
+                Learn About OBYNO
+                <ArrowRight size={17} />
+              </Link>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* WHY SHOP WITH OBYNO */}
+      <section className="bg-[#0A0B0D] px-5 py-20 sm:px-8 sm:py-24 lg:px-12">
+        <div className="mx-auto max-w-7xl">
+
+          {/* SECTION HEADING */}
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="mx-auto mb-14 max-w-2xl text-center"
+          >
+            <motion.span
+              variants={reveal}
+              className="text-[10px] font-semibold uppercase tracking-[4px] text-[#D6B36A] sm:text-xs"
+            >
+              The OBYNO Experience
+            </motion.span>
+
+            <motion.h2
+              variants={reveal}
+              className="mt-5 font-serif text-4xl leading-tight sm:text-5xl"
+            >
+              Why Shop With
+
+              <span className="block italic text-[#D6B36A]">
+                OBYNO?
+              </span>
+            </motion.h2>
+
+            <motion.p
+              variants={reveal}
+              className="mt-5 text-sm leading-8 text-gray-400 sm:text-base"
+            >
+              We want every step of your shopping experience
+              to be simple, enjoyable, and convenient.
+            </motion.p>
+          </motion.div>
+
+          {/* BENEFIT CARDS */}
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {features.map((feature, index) => (
+              <motion.div
+                key={feature.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 0.6,
+                  delay: index * 0.1,
+                }}
+                whileHover={{ y: -6 }}
+                className="border border-white/10 bg-[#131416] px-7 py-9 text-center transition duration-300 hover:border-[#D6B36A]/50"
+              >
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#D6B36A]/40 text-[#D6B36A]">
+                  {feature.icon}
+                </div>
+
+                <h3 className="mt-6 font-serif text-xl">
+                  {feature.title}
+                </h3>
+
+                <p className="mt-4 text-sm leading-7 text-gray-400">
+                  {feature.text}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CAMPAIGN BANNER */}
+      <section className="relative flex min-h-[500px] items-center justify-center overflow-hidden bg-black px-5 py-24 text-center sm:px-8">
+
+        <img
+          src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1800&q=90"
+          alt="OBYNO jewellery collection"
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover opacity-35"
+        />
+
+        <div className="absolute inset-0 bg-black/65" />
+
+        <motion.div
+          variants={stagger}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="relative z-10 mx-auto max-w-3xl"
+        >
+          <motion.div variants={reveal}>
+            <Sparkles
+              size={34}
+              className="mx-auto text-[#D6B36A]"
+            />
+          </motion.div>
+
+          <motion.p
+            variants={reveal}
+            className="mt-7 text-[10px] font-semibold uppercase tracking-[4px] text-[#D6B36A] sm:text-xs"
+          >
+            Discover Something Beautiful
+          </motion.p>
+
+          <motion.h2
+            variants={reveal}
+            className="mt-6 font-serif text-4xl leading-tight sm:text-5xl md:text-6xl"
+          >
+            Make Every Moment
+
+            <span className="block italic text-[#D6B36A]">
+              A Little More Special.
+            </span>
+          </motion.h2>
+
+          <motion.p
+            variants={reveal}
+            className="mx-auto mt-6 max-w-xl text-sm leading-8 text-gray-300 sm:text-base"
+          >
+            Celebrate your personal style with beautiful pieces
+            from OBYNO JEWELRIES. Your next favourite accessory
+            is waiting for you.
+          </motion.p>
+
+          <motion.div variants={reveal}>
+            <Link
+              to="/collections"
+              className="mt-9 inline-flex items-center justify-center gap-3 bg-[#D6B36A] px-9 py-4 text-xs font-bold uppercase tracking-[1.5px] text-black transition hover:bg-white"
+            >
+              Shop Now
+              <ShoppingBag size={17} />
+            </Link>
+          </motion.div>
+        </motion.div>
+      </section>
+
+      {/* FINAL CALL TO ACTION */}
+      <section className="bg-[#111214] px-5 py-20 text-center sm:px-8 sm:py-24">
+        <motion.div
+          variants={stagger}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="mx-auto max-w-2xl"
+        >
+          <motion.div variants={reveal}>
+            <Gem
+              size={36}
+              className="mx-auto text-[#D6B36A]"
+            />
+          </motion.div>
+
+          <motion.p
+            variants={reveal}
+            className="mt-6 text-[10px] font-semibold uppercase tracking-[4px] text-[#D6B36A] sm:text-xs"
+          >
+            Your Style. Your Choice.
+          </motion.p>
+
+          <motion.h2
+            variants={reveal}
+            className="mt-5 font-serif text-4xl leading-tight sm:text-5xl md:text-6xl"
+          >
+            Find Something
+
+            <span className="block italic text-[#D6B36A]">
+              You Will Love.
+            </span>
+          </motion.h2>
+
+          <motion.p
+            variants={reveal}
+            className="mx-auto mt-6 max-w-lg text-sm leading-8 text-gray-400 sm:text-base"
+          >
+            Take a look through our collections and find
+            beautiful accessories that feel right for you.
+          </motion.p>
+
+          <motion.div variants={reveal}>
+            <Link
+              to="/collections"
+              className="mt-9 inline-flex items-center justify-center gap-3 bg-[#D6B36A] px-9 py-4 text-xs font-bold uppercase tracking-[1.5px] text-black transition hover:bg-white"
+            >
+              Explore Our Products
+              <ArrowRight size={18} />
+            </Link>
+          </motion.div>
+        </motion.div>
       </section>
 
     </main>

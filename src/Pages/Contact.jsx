@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -12,6 +11,7 @@ import {
   Sparkles,
   Headphones,
   Gem,
+//   Instagram,
 } from "lucide-react";
 
 const Contact = () => {
@@ -24,7 +24,7 @@ const Contact = () => {
 
   const [status, setStatus] = useState("");
 
-  // Replace with your actual business details
+  // BUSINESS INFORMATION
   const businessEmail = "onyebuchigodstime.u@gmail.com";
   const whatsappNumber = "2348108847287";
   const phoneNumber = "+234 810 884 7287";
@@ -38,31 +38,31 @@ const Contact = () => {
   const mapDirectionsUrl =
     "https://www.google.com/maps/search/?api=1&query=Main%20Market%2C%20Onitsha%2C%20Anambra%20State%2C%20Nigeria";
 
-  // Contact Information
+  // CONTACT DETAILS
   const contactDetails = [
     {
-      icon: <Phone size={25} />,
+      icon: Phone,
       title: "Call Us",
       value: phoneNumber,
-      description: "Speak directly with our customer care team.",
+      description: "Speak with our customer care team.",
       link: "tel:+2348108847287",
     },
     {
-      icon: <Mail size={25} />,
+      icon: Mail,
       title: "Email Us",
       value: businessEmail,
       description: "Send us your questions and enquiries.",
       link: `mailto:${businessEmail}`,
     },
     {
-      icon: <MapPin size={25} />,
+      icon: MapPin,
       title: "Visit Our Store",
       value: "Onitsha, Nigeria",
-      description: "We would love to welcome you to our store.",
+      description: "We would love to welcome you.",
       link: mapDirectionsUrl,
     },
     {
-      icon: <Clock size={25} />,
+      icon: Clock,
       title: "Opening Hours",
       value: "Monday - Saturday",
       description: "7:00 AM - 6:00 PM",
@@ -70,15 +70,17 @@ const Contact = () => {
     },
   ];
 
-  // Handle Form Inputs
+  // HANDLE INPUT CHANGES
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+
+    setFormData((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
   };
 
-  // Handle Form Submission
+  // HANDLE FORM SUBMISSION
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -95,7 +97,7 @@ ${formData.message}
       formData.subject
     )}&body=${encodeURIComponent(emailBody)}`;
 
-    setStatus("Your email application is opening.");
+    setStatus("Opening your email application...");
 
     window.location.href = mailtoLink;
   };
@@ -107,174 +109,176 @@ ${formData.message}
           HERO SECTION
       ====================================== */}
 
-      <section className="relative flex min-h-[600px] items-center justify-center overflow-hidden md:min-h-[750px]">
+      <section className="relative flex min-h-[620px] items-center justify-center overflow-hidden sm:min-h-[680px] lg:min-h-[760px]">
 
-        {/* Background Video */}
-        <div className="absolute inset-0">
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster="/Images/contact-poster.jpg"
-            className="h-full w-full object-cover"
-          >
-            <source
-              src="/videos/contact-hero.mp4"
-              type="video/mp4"
-            />
-          </video>
+        {/* Jewellery Background Image */}
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage:
+              "url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=2000&q=90')",
+          }}
+        />
 
-          <div className="absolute inset-0 bg-black/70" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-black/30 to-black/50" />
-        </div>
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-black/60" />
 
-        {/* Gold Glow */}
-        <div className="absolute left-10 top-20 h-72 w-72 rounded-full bg-[#D4AF37]/10 blur-[100px]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-[#080808]" />
 
-        <div className="absolute bottom-10 right-10 h-72 w-72 rounded-full bg-[#D4AF37]/10 blur-[100px]" />
+        {/* Gold Decorative Glow */}
+        <div className="absolute left-0 top-20 h-72 w-72 rounded-full bg-[#D6B36A]/10 blur-[120px]" />
+
+        <div className="absolute bottom-10 right-0 h-72 w-72 rounded-full bg-[#D6B36A]/10 blur-[120px]" />
 
         {/* Hero Content */}
-        <div className="relative z-10 mx-auto w-full max-w-5xl px-5 pt-20 text-center">
+        <div className="relative z-10 mx-auto w-full max-w-5xl px-5 py-32 text-center sm:px-8">
 
-          <div className="mb-8 flex items-center justify-center gap-4">
-            <span className="h-px w-12 bg-[#D4AF37]" />
+          <div className="mb-7 flex items-center justify-center gap-3">
+            <span className="h-px w-10 bg-[#D6B36A]" />
 
-            <Sparkles size={19} className="text-[#D4AF37]" />
+            <Sparkles size={19} className="text-[#D6B36A]" />
 
-            <p className="text-xs uppercase tracking-[5px] text-[#D4AF37]">
+            <span className="text-xs font-semibold uppercase tracking-[4px] text-[#D6B36A]">
               OBYNO JEWELRIES
-            </p>
+            </span>
 
-            <span className="h-px w-12 bg-[#D4AF37]" />
+            <span className="h-px w-10 bg-[#D6B36A]" />
           </div>
 
-          <h1 className="font-serif text-5xl leading-tight sm:text-6xl md:text-8xl">
+          <h1 className="font-serif text-4xl font-medium leading-tight sm:text-6xl md:text-7xl lg:text-8xl">
             We'd Love To
             <br />
-            <span className="italic text-[#D4AF37]">
+            <span className="italic text-[#D6B36A]">
               Hear From You.
             </span>
           </h1>
 
-          <p className="mx-auto mt-8 max-w-2xl text-sm leading-8 text-gray-300 md:text-lg">
+          <p className="mx-auto mt-7 max-w-2xl text-sm leading-7 text-gray-200 sm:text-base sm:leading-8 md:text-lg">
             Every beautiful experience begins with a conversation.
-            Contact OBYNO JEWELRIES for product enquiries, orders,
-            assistance and everything luxury.
+            Get in touch with OBYNO JEWELRIES for product enquiries,
+            orders, customer support and more.
           </p>
 
-          <div className="mt-10 flex flex-col items-center justify-center gap-5 sm:flex-row">
+          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
 
             <a
               href="#contact-form"
-              className="inline-flex items-center gap-3 bg-[#D4AF37] px-8 py-4 text-xs font-bold tracking-[2px] text-black transition duration-300 hover:bg-white"
+              className="inline-flex w-full items-center justify-center gap-3 bg-[#D6B36A] px-8 py-4 text-xs font-bold tracking-[2px] text-black transition duration-300 hover:bg-white sm:w-auto"
             >
               SEND US A MESSAGE
-              <ArrowRight size={18} />
+              <ArrowRight size={17} />
             </a>
 
             <Link
               to="/collections"
-              className="inline-flex items-center gap-3 border border-white/40 px-8 py-4 text-xs font-bold tracking-[2px] text-white transition duration-300 hover:border-[#D4AF37] hover:text-[#D4AF37]"
+              className="inline-flex w-full items-center justify-center gap-3 border border-white/60 bg-black/20 px-8 py-4 text-xs font-bold tracking-[2px] text-white backdrop-blur-sm transition duration-300 hover:border-[#D6B36A] hover:text-[#D6B36A] sm:w-auto"
             >
               EXPLORE COLLECTION
-              <ArrowRight size={18} />
+              <ArrowRight size={17} />
             </Link>
 
           </div>
-        </div>
 
-        <div className="absolute bottom-0 left-0 h-24 w-full bg-gradient-to-t from-[#080808] to-transparent" />
+          <div className="mt-14 flex items-center justify-center gap-3 text-xs tracking-widest text-gray-300">
+            <Gem size={16} className="text-[#D6B36A]" />
+            <span>YOUR BEAUTY. YOUR STATEMENT.</span>
+            <Gem size={16} className="text-[#D6B36A]" />
+          </div>
+
+        </div>
 
       </section>
 
 
       {/* =====================================
-          CENTERED CONTACT INFORMATION
+          CONTACT INFORMATION
       ====================================== */}
 
-      <section className="bg-[#080808] px-5 py-24 md:px-10 md:py-28">
+      <section className="px-5 py-20 sm:px-8 md:py-28">
 
-        <div className="mx-auto flex w-full max-w-7xl flex-col items-center">
+        <div className="mx-auto max-w-7xl">
 
-          {/* Heading */}
-          <div className="mx-auto mb-16 w-full max-w-2xl text-center">
+          {/* Section Heading */}
+          <div className="mx-auto mb-14 max-w-2xl text-center">
 
-            <div className="mb-6 flex items-center justify-center gap-3">
-              <span className="h-px w-12 bg-[#D4AF37]" />
+            <div className="mb-5 flex items-center justify-center gap-3">
+              <span className="h-px w-10 bg-[#D6B36A]" />
 
-              <Gem size={18} className="text-[#D4AF37]" />
+              <Gem size={18} className="text-[#D6B36A]" />
 
-              <span className="text-xs font-semibold uppercase tracking-[5px] text-[#D4AF37]">
-                CONTACT INFORMATION
+              <span className="text-xs font-semibold uppercase tracking-[3px] text-[#D6B36A]">
+                GET IN TOUCH
               </span>
 
-              <span className="h-px w-12 bg-[#D4AF37]" />
+              <span className="h-px w-10 bg-[#D6B36A]" />
             </div>
 
-            <h2 className="font-serif text-4xl text-white sm:text-5xl md:text-6xl">
-              Let's Connect
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl">
+              We're Here For You
             </h2>
 
-            <p className="mx-auto mt-6 max-w-xl text-center text-sm leading-8 text-gray-400 md:text-base">
-              We are always happy to hear from you. Reach out to our
-              team through any of the contact options below. We are
-              here to make your shopping experience exceptional.
+            <p className="mt-5 text-sm leading-8 text-gray-400 sm:text-base">
+              Have a question or need assistance? Choose your preferred
+              contact method and our team will be happy to assist you.
             </p>
 
           </div>
 
           {/* Contact Cards */}
-          <div className="mx-auto grid w-full max-w-6xl grid-cols-1 justify-items-center gap-7 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
 
-            {contactDetails.map((item, index) => (
-              <div
-                key={index}
-                className="group flex w-full max-w-[300px] flex-col items-center justify-center border border-white/10 bg-[#111111] px-6 py-10 text-center transition-all duration-500 hover:-translate-y-2 hover:border-[#D4AF37]/60"
-              >
+            {contactDetails.map((item, index) => {
+              const Icon = item.icon;
 
-                {/* Icon */}
-                <div className="flex h-16 w-16 items-center justify-center border border-[#D4AF37]/40 text-[#D4AF37] transition-all duration-500 group-hover:bg-[#D4AF37] group-hover:text-black">
-                  {item.icon}
-                </div>
+              return (
+                <div
+                  key={index}
+                  className="group flex min-h-[260px] flex-col items-center justify-center border border-white/10 bg-[#111111] px-5 py-9 text-center transition duration-500 hover:-translate-y-2 hover:border-[#D6B36A]/60 hover:bg-[#151515]"
+                >
 
-                {/* Title */}
-                <h3 className="mt-7 text-center font-serif text-2xl text-white">
-                  {item.title}
-                </h3>
+                  <div className="flex h-16 w-16 items-center justify-center border border-[#D6B36A]/40 text-[#D6B36A] transition duration-500 group-hover:bg-[#D6B36A] group-hover:text-black">
+                    <Icon size={25} strokeWidth={1.6} />
+                  </div>
 
-                {/* Contact Value */}
-                {item.link ? (
-                  <a
-                    href={item.link}
-                    target={
-                      item.link.startsWith("http")
-                        ? "_blank"
-                        : undefined
-                    }
-                    rel={
-                      item.link.startsWith("http")
-                        ? "noopener noreferrer"
-                        : undefined
-                    }
-                    className="mt-4 break-words text-center text-sm text-[#D4AF37] transition hover:text-white"
-                  >
-                    {item.value}
-                  </a>
-                ) : (
-                  <p className="mt-4 text-center text-sm text-[#D4AF37]">
-                    {item.value}
+                  <h3 className="mt-6 font-serif text-xl sm:text-2xl">
+                    {item.title}
+                  </h3>
+
+                  {item.link ? (
+                    <a
+                      href={item.link}
+                      target={
+                        item.link.startsWith("http")
+                          ? "_blank"
+                          : undefined
+                      }
+                      rel={
+                        item.link.startsWith("http")
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
+                      className="mt-4 break-words text-sm text-[#D6B36A] transition hover:text-white"
+                    >
+                      {item.value}
+                    </a>
+                  ) : (
+                    <p className="mt-4 text-sm text-[#D6B36A]">
+                      {item.value}
+                    </p>
+                  )}
+
+                  <p className="mt-3 max-w-[230px] text-xs leading-7 text-gray-500">
+                    {item.description}
+                    {!item.link && (
+                      <span className="mt-1 block text-gray-400">
+                        7:00 AM - 6:00 PM
+                      </span>
+                    )}
                   </p>
-                )}
 
-                {/* Description */}
-                <p className="mt-4 text-center text-xs leading-7 text-gray-500">
-                  {item.description}
-                </p>
-
-              </div>
-            ))}
+                </div>
+              );
+            })}
 
           </div>
 
@@ -284,59 +288,64 @@ ${formData.message}
 
 
       {/* =====================================
-          CONTACT FORM SECTION
+          CUSTOMER SUPPORT AND CONTACT FORM
       ====================================== */}
 
       <section
         id="contact-form"
-        className="bg-[#101010] px-5 py-20 md:px-10 md:py-28"
+        className="bg-[#101010] px-5 py-20 sm:px-8 md:py-28"
       >
 
-        <div className="mx-auto max-w-4xl">
+        <div className="mx-auto max-w-6xl">
 
-          {/* Form Heading */}
+          {/* Section Heading */}
           <div className="mx-auto mb-14 max-w-2xl text-center">
 
-            <div className="mb-5 flex items-center justify-center gap-3 text-[#D4AF37]">
-              <Headphones size={23} />
+            <div className="mb-5 flex items-center justify-center gap-3 text-[#D6B36A]">
+              <Headphones size={22} />
 
-              <span className="text-xs uppercase tracking-[4px]">
+              <span className="text-xs font-semibold uppercase tracking-[3px]">
                 CUSTOMER SUPPORT
               </span>
             </div>
 
-            <h2 className="font-serif text-4xl leading-tight md:text-6xl">
+            <h2 className="font-serif text-3xl leading-tight sm:text-4xl md:text-5xl">
               Let's Start A
               <br />
-              <span className="italic text-[#D4AF37]">
+              <span className="italic text-[#D6B36A]">
                 Conversation.
               </span>
             </h2>
 
-            <p className="mt-7 text-sm leading-8 text-gray-400 md:text-base">
-              Whether you need help choosing the perfect jewellery,
-              want to make an enquiry or need assistance with an order,
-              our team is ready to help you.
+            <p className="mx-auto mt-6 max-w-xl text-sm leading-8 text-gray-400 sm:text-base">
+              Our team is ready to help you find the perfect jewellery,
+              answer your questions and assist with your orders.
             </p>
 
           </div>
 
 
-          {/* WhatsApp Card */}
-          <div className="mx-auto mb-12 max-w-2xl border border-white/10 bg-[#080808] p-7 text-center md:p-10">
+          {/* WhatsApp Support */}
+          <div className="mx-auto mb-12 flex max-w-4xl flex-col items-center justify-between gap-7 border border-white/10 bg-[#080808] p-7 text-center sm:p-10 md:flex-row md:text-left">
 
-            <div className="mx-auto flex h-16 w-16 items-center justify-center bg-[#25D366]/10 text-[#25D366]">
-              <MessageCircle size={30} />
+            <div className="flex flex-col items-center gap-5 md:flex-row">
+
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center bg-[#25D366]/10 text-[#25D366]">
+                <MessageCircle size={30} />
+              </div>
+
+              <div>
+                <h3 className="font-serif text-2xl">
+                  Chat With Us On WhatsApp
+                </h3>
+
+                <p className="mt-2 max-w-lg text-sm leading-7 text-gray-400">
+                  Need a quick response? Message us directly for
+                  product information, orders and enquiries.
+                </p>
+              </div>
+
             </div>
-
-            <h3 className="mt-6 font-serif text-3xl">
-              Chat With Us
-            </h3>
-
-            <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-gray-400">
-              Need a quick response? Send us a message directly on
-              WhatsApp and let us assist you with your enquiries and orders.
-            </p>
 
             <a
               href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
@@ -344,9 +353,9 @@ ${formData.message}
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-7 inline-flex items-center justify-center gap-3 bg-[#25D366] px-8 py-4 text-xs font-bold tracking-widest text-black transition duration-300 hover:bg-white"
+              className="inline-flex shrink-0 items-center justify-center gap-3 bg-[#25D366] px-7 py-4 text-xs font-bold tracking-widest text-black transition duration-300 hover:bg-white"
             >
-              CHAT ON WHATSAPP
+              CHAT WITH US
               <ArrowRight size={17} />
             </a>
 
@@ -354,98 +363,123 @@ ${formData.message}
 
 
           {/* Contact Form */}
-          <div className="mx-auto max-w-3xl border border-white/10 bg-[#080808] p-6 sm:p-10 md:p-14">
+          <div className="mx-auto max-w-4xl border border-white/10 bg-[#080808] p-6 sm:p-10 md:p-14">
 
             <div className="mb-10 text-center">
 
-              <div className="mb-5 flex items-center justify-center gap-3 text-[#D4AF37]">
-                <Mail size={22} />
+              <div className="mb-5 flex items-center justify-center gap-3 text-[#D6B36A]">
+                <Mail size={21} />
 
-                <span className="text-xs uppercase tracking-[4px]">
-                  SEND US A MESSAGE
+                <span className="text-xs font-semibold uppercase tracking-[3px]">
+                  SEND AN ENQUIRY
                 </span>
               </div>
 
-              <h3 className="font-serif text-3xl md:text-4xl">
-                We'd Love To Help.
+              <h3 className="font-serif text-3xl sm:text-4xl">
+                How Can We Help You?
               </h3>
 
               <p className="mt-4 text-sm leading-7 text-gray-500">
-                Complete the form below and tell us how we can assist you.
+                Fill in the details below and tell us what you need.
               </p>
 
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-6">
 
-              <div>
-                <label className="mb-3 block text-xs tracking-widest text-gray-400">
-                  YOUR FULL NAME
-                </label>
+              {/* Name and Email */}
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
 
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Enter your name"
-                  required
-                  className="w-full border border-white/10 bg-[#111111] px-5 py-4 text-sm text-white outline-none transition placeholder:text-gray-600 focus:border-[#D4AF37]"
-                />
+                <div>
+                  <label
+                    htmlFor="name"
+                    className="mb-3 block text-xs font-semibold tracking-wider text-gray-400"
+                  >
+                    FULL NAME
+                  </label>
+
+                  <input
+                    id="name"
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Enter your full name"
+                    autoComplete="name"
+                    required
+                    className="w-full border border-white/10 bg-[#141414] px-5 py-4 text-sm text-white outline-none transition placeholder:text-gray-600 focus:border-[#D6B36A]"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="mb-3 block text-xs font-semibold tracking-wider text-gray-400"
+                  >
+                    EMAIL ADDRESS
+                  </label>
+
+                  <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="Enter your email address"
+                    autoComplete="email"
+                    required
+                    className="w-full border border-white/10 bg-[#141414] px-5 py-4 text-sm text-white outline-none transition placeholder:text-gray-600 focus:border-[#D6B36A]"
+                  />
+                </div>
+
               </div>
 
+              {/* Subject */}
               <div>
-                <label className="mb-3 block text-xs tracking-widest text-gray-400">
-                  EMAIL ADDRESS
-                </label>
-
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="Enter your email"
-                  required
-                  className="w-full border border-white/10 bg-[#111111] px-5 py-4 text-sm text-white outline-none transition placeholder:text-gray-600 focus:border-[#D4AF37]"
-                />
-              </div>
-
-              <div>
-                <label className="mb-3 block text-xs tracking-widest text-gray-400">
+                <label
+                  htmlFor="subject"
+                  className="mb-3 block text-xs font-semibold tracking-wider text-gray-400"
+                >
                   SUBJECT
                 </label>
 
                 <input
+                  id="subject"
                   type="text"
                   name="subject"
                   value={formData.subject}
                   onChange={handleChange}
                   placeholder="What is your enquiry about?"
                   required
-                  className="w-full border border-white/10 bg-[#111111] px-5 py-4 text-sm text-white outline-none transition placeholder:text-gray-600 focus:border-[#D4AF37]"
+                  className="w-full border border-white/10 bg-[#141414] px-5 py-4 text-sm text-white outline-none transition placeholder:text-gray-600 focus:border-[#D6B36A]"
                 />
               </div>
 
+              {/* Message */}
               <div>
-                <label className="mb-3 block text-xs tracking-widest text-gray-400">
+                <label
+                  htmlFor="message"
+                  className="mb-3 block text-xs font-semibold tracking-wider text-gray-400"
+                >
                   YOUR MESSAGE
                 </label>
 
                 <textarea
+                  id="message"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Write your message here..."
                   rows={6}
                   required
-                  className="w-full resize-none border border-white/10 bg-[#111111] px-5 py-4 text-sm text-white outline-none transition placeholder:text-gray-600 focus:border-[#D4AF37]"
+                  className="w-full resize-y border border-white/10 bg-[#141414] px-5 py-4 text-sm text-white outline-none transition placeholder:text-gray-600 focus:border-[#D6B36A]"
                 />
               </div>
 
               {status && (
                 <p
                   role="status"
-                  className="text-center text-sm text-[#D4AF37]"
+                  className="text-center text-sm text-[#D6B36A]"
                 >
                   {status}
                 </p>
@@ -453,14 +487,15 @@ ${formData.message}
 
               <button
                 type="submit"
-                className="flex w-full items-center justify-center gap-4 bg-[#D4AF37] py-5 text-xs font-bold tracking-[3px] text-black transition duration-500 hover:bg-white"
+                className="flex w-full items-center justify-center gap-3 bg-[#D6B36A] px-6 py-5 text-xs font-bold tracking-[2px] text-black transition duration-300 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D6B36A]"
               >
                 SEND MESSAGE
                 <Send size={17} />
               </button>
 
-              <p className="text-center text-xs text-gray-600">
-                Your email application will open to send your enquiry.
+              <p className="text-center text-xs leading-6 text-gray-600">
+                Submitting this form opens your email application
+                with your enquiry prepared for sending.
               </p>
 
             </form>
@@ -476,31 +511,31 @@ ${formData.message}
           STORE LOCATION
       ====================================== */}
 
-      <section className="px-5 py-20 md:px-10 md:py-28">
+      <section className="px-5 py-20 sm:px-8 md:py-28">
 
         <div className="mx-auto max-w-7xl">
 
           <div className="mx-auto mb-14 max-w-2xl text-center">
 
             <div className="mb-5 flex items-center justify-center gap-3">
-              <span className="h-px w-10 bg-[#D4AF37]" />
+              <span className="h-px w-10 bg-[#D6B36A]" />
 
-              <MapPin size={18} className="text-[#D4AF37]" />
+              <MapPin size={19} className="text-[#D6B36A]" />
 
-              <span className="text-xs uppercase tracking-[5px] text-[#D4AF37]">
+              <span className="text-xs font-semibold uppercase tracking-[3px] text-[#D6B36A]">
                 FIND OUR STORE
               </span>
 
-              <span className="h-px w-10 bg-[#D4AF37]" />
+              <span className="h-px w-10 bg-[#D6B36A]" />
             </div>
 
-            <h2 className="font-serif text-4xl md:text-6xl">
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl">
               Visit OBYNO JEWELRIES
             </h2>
 
-            <p className="mt-5 text-sm leading-8 text-gray-400">
-              We would love to welcome you. Find our location at
-              Main Market, Onitsha.
+            <p className="mt-5 text-sm leading-8 text-gray-400 sm:text-base">
+              We look forward to welcoming you. Find our store
+              location in Main Market, Onitsha.
             </p>
 
           </div>
@@ -508,7 +543,7 @@ ${formData.message}
           {/* Google Map */}
           <div className="overflow-hidden border border-white/10 bg-[#111111]">
 
-            <div className="h-[350px] w-full md:h-[500px]">
+            <div className="h-[320px] w-full sm:h-[400px] md:h-[480px]">
               <iframe
                 title="OBYNO JEWELRIES Store Location"
                 src={mapEmbedUrl}
@@ -521,41 +556,39 @@ ${formData.message}
               />
             </div>
 
-            {/* Centered Store Details */}
-            <div className="px-6 py-12 text-center md:px-12">
+            {/* Store Information */}
+            <div className="px-5 py-12 text-center sm:px-10">
 
-              <div className="mx-auto flex h-16 w-16 items-center justify-center border border-[#D4AF37]/40 text-[#D4AF37]">
-                <MapPin size={28} />
+              <div className="mx-auto flex h-16 w-16 items-center justify-center border border-[#D6B36A]/40 text-[#D6B36A]">
+                <MapPin size={27} />
               </div>
 
-              <p className="mt-7 text-xs uppercase tracking-[4px] text-[#D4AF37]">
-                OUR ADDRESS
+              <p className="mt-7 text-xs font-semibold uppercase tracking-[3px] text-[#D6B36A]">
+                OUR STORE ADDRESS
               </p>
 
-              <h3 className="mt-4 font-serif text-3xl">
+              <h3 className="mt-4 font-serif text-2xl sm:text-3xl">
                 OBYNO JEWELRIES
               </h3>
 
-              <p className="mx-auto mt-5 max-w-lg text-sm leading-8 text-gray-400">
+              <p className="mx-auto mt-4 max-w-lg text-sm leading-8 text-gray-400">
                 {businessAddress}
               </p>
 
-              <div className="mx-auto my-8 h-px max-w-sm bg-white/10" />
+              <div className="mx-auto my-7 h-px max-w-sm bg-white/10" />
 
-              <div className="flex items-center justify-center gap-3 text-sm text-gray-300">
-                <Clock size={19} className="text-[#D4AF37]" />
+              <div className="flex flex-wrap items-center justify-center gap-3 text-sm text-gray-300">
+                <Clock size={18} className="text-[#D6B36A]" />
                 Monday - Saturday
-              </div>
-
-              <p className="mt-3 text-xs text-gray-500">
+                <span className="text-gray-600">|</span>
                 7:00 AM - 6:00 PM
-              </p>
+              </div>
 
               <a
                 href={mapDirectionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-9 inline-flex items-center justify-center gap-3 bg-[#D4AF37] px-8 py-4 text-xs font-bold tracking-widest text-black transition duration-300 hover:bg-white"
+                className="mt-9 inline-flex items-center justify-center gap-3 bg-[#D6B36A] px-8 py-4 text-xs font-bold tracking-widest text-black transition duration-300 hover:bg-white"
               >
                 GET DIRECTIONS
                 <ArrowRight size={17} />
@@ -574,37 +607,38 @@ ${formData.message}
           FINAL CALL TO ACTION
       ====================================== */}
 
-      <section className="relative overflow-hidden bg-[#101010] px-6 py-24 text-center md:py-32">
+      <section className="relative overflow-hidden bg-[#111111] px-5 py-24 text-center sm:px-8 md:py-32">
 
-        <div className="absolute left-1/2 top-0 h-80 w-80 -translate-x-1/2 rounded-full bg-[#D4AF37]/10 blur-[100px]" />
+        <div className="absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-[#D6B36A]/10 blur-[110px]" />
 
         <div className="relative z-10 mx-auto max-w-3xl">
 
           <Sparkles
-            size={32}
-            className="mx-auto mb-7 text-[#D4AF37]"
+            size={30}
+            className="mx-auto mb-7 text-[#D6B36A]"
           />
 
-          <p className="mb-6 text-xs uppercase tracking-[5px] text-[#D4AF37]">
+          <p className="mb-6 text-xs font-semibold uppercase tracking-[3px] text-[#D6B36A]">
             EXPERIENCE TRUE ELEGANCE
           </p>
 
-          <h2 className="font-serif text-4xl md:text-6xl">
+          <h2 className="font-serif text-3xl leading-tight sm:text-4xl md:text-6xl">
             Your Elegance
             <br />
-            <span className="italic text-[#D4AF37]">
+            <span className="italic text-[#D6B36A]">
               Starts With OBYNO.
             </span>
           </h2>
 
-          <p className="mx-auto mt-7 max-w-xl text-sm leading-8 text-gray-400 md:text-base">
-            Explore our beautiful jewellery collections and discover
-            pieces that express your personality, confidence and style.
+          <p className="mx-auto mt-7 max-w-xl text-sm leading-8 text-gray-400 sm:text-base">
+            Explore our jewellery collections and discover
+            beautiful pieces that express your personality,
+            confidence and individual style.
           </p>
 
           <Link
             to="/collections"
-            className="mt-9 inline-flex items-center gap-4 bg-[#D4AF37] px-9 py-5 text-xs font-bold tracking-[2px] text-black transition duration-300 hover:bg-white"
+            className="mt-9 inline-flex items-center justify-center gap-3 bg-[#D6B36A] px-8 py-5 text-xs font-bold tracking-[2px] text-black transition duration-300 hover:bg-white"
           >
             SHOP OUR COLLECTION
             <ArrowRight size={18} />
